@@ -1,6 +1,12 @@
 # Buzzy Words
 
-A browser phonics game for a 6-year-old, with short lessons on a honeycomb path.
+A phonics game built for a 6-year-old, with short lessons on a honeycomb path.
+
+**Play it live: https://vincent-s.github.io/buzzy-words/**
+
+Or open `index.html` directly in a browser. It's a single self-contained file.
+
+![Buzzy Words home screen, showing the first unit and its honeycomb lesson path](screenshot.png)
 
 ## What it practises
 
@@ -9,12 +15,18 @@ A browser phonics game for a 6-year-old, with short lessons on a honeycomb path.
 3. **Digraphs**: sh ch th ck ng qu ai ee oa oo ar or ur ow oi
 4. **Trigraphs**: igh tch dge air ear ure, plus a mixed review
 
-Tap an answer to hear it and select it, then press **Check**. A missed question comes back at the end of the lesson, and each lesson earns 1 to 3 stars.
+## Features
 
-## Running it
+- 15 lessons of 8 questions each, unlocked in order
+- Tap an answer to hear it and select it, then press **Check**
+- "Hear again" buttons to replay any question or answer
+- Digraph and trigraph options are spoken as their sounds, not letter names
+- Picks the most natural female voice the device offers (Microsoft Edge has the best free ones)
+- Missed questions come back at the end of the lesson, with 1 to 3 stars per lesson
+- Honey points, a daily streak and a confetti celebration
+- Grown-up settings: unlock all lessons, choose the voice and speed, sound effects, reset progress
+- Works on phones and tablets and respects reduced-motion settings
 
-It's a single file with no build step. Open `index.html` in a browser.
+## Tech
 
-- Speech uses the browser's built-in voices. The game picks the most natural female voice it can find. Microsoft Edge has the best free ones.
-- Progress (stars, honey, streak) is saved in that browser only.
-- Settings are under **For grown-ups** at the bottom of the home screen.
+Single self-contained `index.html` with no build step. Speech uses the browser's built-in voices, and progress is saved in that browser only.
