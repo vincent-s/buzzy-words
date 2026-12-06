@@ -344,15 +344,15 @@ function loadVoices(){ try{ VOICES = speechSynthesis.getVoices().filter(v=>/^en/
 loadVoices();
 try{ speechSynthesis.addEventListener('voiceschanged', loadVoices); }catch(e){}
 /* Browsers don't report a voice's gender, so known voice names decide it. */
-const FEMALE=/\b(sonia|libby|maisie|hollie|abbi|bella|olivia|aria|jenny|ana|michelle|emma|ava|sara|nancy|jane|natasha|clara|neerja|molly|emily|hazel|zira|susan|serena|kate|stephanie|martha|samantha|karen|moira|tessa|fiona|victoria|allison|catherine|female)\b/i;
-const MALE=/\b(ryan|thomas|alfie|elliot|ethan|noah|oliver|guy|george|daniel|arthur|david|mark|fred|alex|tom|aaron|rishi|james|william|liam|brian|christopher|eric|roger|steffan|andrew|male)\b/i;
+const FEMALE=/\b(sonia|libby|maisie|hollie|abbi|bella|olivia|aria|jenny|ana|michelle|emma|ava|sara|nancy|jane|natasha|clara|neerja|molly|emily|annette|carly|elsie|freya|joanne|kim|tina|hazel|zira|susan|serena|kate|stephanie|martha|samantha|karen|moira|tessa|fiona|victoria|allison|catherine|female)\b/i;
+const MALE=/\b(ryan|thomas|alfie|elliot|ethan|noah|oliver|guy|george|daniel|arthur|david|mark|fred|alex|tom|aaron|rishi|james|william|liam|brian|christopher|eric|roger|steffan|andrew|darren|duncan|ken|neil|tim|lee|male)\b/i;
 function voiceScore(v){
   let s=0; const n=v.name;
   if(FEMALE.test(n)) s+=50;
   if(MALE.test(n) && !/female/i.test(n)) s-=100;
   if(/natural|neural|online|enhanced|premium/i.test(n)) s+=30;
   if(/google/i.test(n)) s+=15;
-  if(/en[-_]GB/i.test(v.lang)) s+=20; else if(/en[-_](US|AU|IE|NZ)/i.test(v.lang)) s+=8;
+  if(/en[-_]AU/i.test(v.lang)) s+=45; else if(/en[-_](GB|NZ)/i.test(v.lang)) s+=12; else if(/en[-_](US|IE)/i.test(v.lang)) s+=5;
   return s;
 }
 function bestVoice(){ return VOICES.slice().sort((a,b)=>voiceScore(b)-voiceScore(a))[0] || null; }
@@ -545,7 +545,7 @@ function renderHome(){
     h+='</div></section>';
   });
   const autoV = bestVoice();
-  const voiceOpts = [`<option value="">Automatic: most natural female voice${autoV ? ' ('+esc(autoV.name)+')' : ''}</option>`]
+  const voiceOpts = [`<option value="">Automatic: Australian female voice if available${autoV ? ' ('+esc(autoV.name)+')' : ''}</option>`]
     .concat(VOICES.map(v=>`<option value="${esc(v.name)}" ${v.name===S.voice?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`)).join('');
   h+=`<details class="grown" id="grown" ${grownOpen?'open':''}><summary>For grown-ups</summary>
     <p>Tap an answer to hear it and select it, then press Check. Each lesson has 8 short questions. A missed question comes back at the end, and the lesson earns 1 to 3 stars depending on mistakes. Lessons unlock in order: letters and sounds (taught in phonics order, starting with s a t p i n), tricky words, digraphs, then trigraphs.</p>

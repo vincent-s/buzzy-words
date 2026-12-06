@@ -21,7 +21,7 @@ Or open `index.html` directly in a browser. It's a single self-contained file.
 - Tap an answer to hear it and select it, then press **Check**
 - "Hear again" buttons to replay any question or answer
 - Digraph and trigraph options are spoken as their sounds, not letter names
-- Picks the most natural female voice the device offers (Microsoft Edge has the best free ones)
+- Picks an Australian female voice when the device has one, otherwise the most natural female voice (Microsoft Edge has the best free ones)
 - Missed questions come back at the end of the lesson, with 1 to 3 stars per lesson
 - Honey points, a daily streak and a confetti celebration
 - Grown-up settings: unlock all lessons, choose the voice and speed, sound effects, reset progress
